@@ -1,8 +1,16 @@
-streamlit
-pandas
-numpy
-scikit-learn
-xgboost
-joblib
-matplotlib
-plotly
+# Pinned to the versions the model artifacts in models/ were trained with.
+# gb_model.pkl, rf_model.pkl and scaler.pkl were all saved by scikit-learn 1.6.1
+# running on NumPy 2.x; with these pins they load with no version warnings.
+#
+# Do not drop NumPy to 1.x: gb_model.pkl then fails to unpickle with
+#   ValueError: <class 'numpy.random._mt19937.MT19937'> is not a known BitGenerator module
+# Do not drop scikit-learn to 1.5.1: the 1.6.1 artifacts load only with an
+# InconsistentVersionWarning, which sklearn documents as unsafe.
+streamlit==1.52.2
+pandas==2.2.2
+numpy==2.0.2
+scikit-learn==1.6.1
+xgboost==3.3.0
+joblib==1.4.2
+matplotlib==3.9.2
+plotly==5.24.1

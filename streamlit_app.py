@@ -15,11 +15,23 @@ st.set_page_config(
 # ── Load Assets ────────────────────────────────────────────────────────
 @st.cache_resource
 def load_models():
-    return {
-        "Gradient Boosting": joblib.load("models/gb_model.pkl"),
-        "Random Forest":     joblib.load("models/rf_model.pkl"),
-        "XGBoost":           joblib.load("models/xgb_model.pkl"),
+    model_paths = {
+        "Gradient Boosting": "models/gb_model.pkl",
+        "Random Forest":     "models/rf_model.pkl",
+        "XGBoost":           "models/xgb_model.pkl",
     }
+
+    models = {}
+    for name, path in model_paths.items():
+        try:
+            models[name] = joblib.load(path)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Could not load {name} from {path}: {type(exc).__name__}: {exc}. "
+                "The artifacts in models/ were trained with scikit-learn 1.6.1 on NumPy 2.x. "
+                "Install the pinned versions from requirements.txt (NumPy 1.x cannot unpickle them)."
+            ) from exc
+    return models
 
 @st.cache_data
 def load_data():
